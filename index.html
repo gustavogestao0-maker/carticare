@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CartiCare — Volte a se movimentar sem dor</title>
+<style>
+  :root{
+    --ink:#182432; --blue:#0b6ea8; --blue-dark:#07507d; --mint:#e8f5f0;
+    --cream:#fffaf2; --gold:#e8a33d; --muted:#5d6b78; --line:#dfe8ee;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:#eef2f5;color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;
+    -webkit-font-smoothing:antialiased}
+  .page{max-width:480px;margin:0 auto;background:#fff;overflow:hidden;box-shadow:0 0 40px #0002}
+  section{padding:38px 24px;text-align:center;border-bottom:1px solid var(--line)}
+  .hero{background:linear-gradient(160deg,#0b6ea8,#052f4d);color:#fff;padding:52px 24px 44px}
+  .eyebrow{display:inline-block;font-size:12px;letter-spacing:2px;text-transform:uppercase;
+    color:var(--gold);font-weight:800;margin-bottom:18px}
+  h1{font-size:34px;line-height:1.12;margin:0 0 18px;font-weight:900;letter-spacing:-1px}
+  h2{font-size:27px;line-height:1.18;margin:0 0 18px;font-weight:900;letter-spacing:-.5px}
+  p{font-size:17px;line-height:1.55;margin:0 0 14px}
+  .lead{font-size:19px;line-height:1.45}
+  .sub{color:#d8eaf6;font-size:16px}
+  .dor{background:var(--cream)}
+  .list{list-style:none;padding:0;margin:22px 0 0;text-align:left}
+  .list li{background:#fff;border:1px solid var(--line);border-radius:12px;padding:13px 16px;
+    margin-bottom:9px;font-size:16px;font-weight:600;display:flex;gap:12px;align-items:center}
+  .list li::before{content:"✓";color:var(--blue);font-weight:900}
+  .mock{width:100%;height:210px;border-radius:16px;margin:20px 0;display:flex;flex-direction:column;
+    align-items:center;justify-content:center;background:linear-gradient(135deg,#e8f5f0,#cfe8df);
+    color:var(--blue-dark);font-weight:900;font-size:26px;line-height:1.15;border:2px dashed #9dc9b8}
+  .mock small{display:block;font-size:13px;font-weight:700;color:#4a7d70;margin-top:8px}
+  .depo{background:#f7fafb}
+  .stars{color:var(--gold);font-size:22px;letter-spacing:2px;margin-bottom:8px}
+  .quote{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px 18px 16px;
+    margin-bottom:14px;text-align:left;box-shadow:0 4px 14px #00000008}
+  .quote p{font-size:15px;margin:0 0 8px;color:#33414e}
+  .quote b{font-size:13px;color:var(--muted)}
+  .oferta{background:linear-gradient(160deg,#07507d,#052f4d);color:#fff}
+  .pill{display:inline-block;background:var(--gold);color:#3a2400;font-weight:900;font-size:12px;
+    padding:7px 14px;border-radius:99px;text-transform:uppercase;letter-spacing:1px;margin-bottom:20px}
+  .old{text-decoration:line-through;opacity:.7;font-size:18px}
+  .price{font-size:52px;font-weight:900;line-height:1;margin:6px 0 4px}
+  .parcel{font-size:16px;color:#d8eaf6;margin-bottom:8px}
+  .garantia{background:#ffffff15;border:1px solid #ffffff35;border-radius:12px;padding:14px;
+    font-size:15px;margin:22px 0}
+  .btn{display:block;width:100%;background:var(--gold);color:#2b1a00;font-size:19px;font-weight:900;
+    text-align:center;padding:18px 12px;border-radius:12px;text-decoration:none;
+    box-shadow:0 6px 0 #a86f18;margin:18px 0 6px}
+  .btn:active{transform:translateY(4px);box-shadow:0 2px 0 #a86f18}
+  .btn.blue{background:#0b6ea8;color:#fff;box-shadow:0 6px 0 #053f61}
+  .mini{font-size:12px;color:#b9d3e3}
+  .bonus{background:var(--mint)}
+  .bonus-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:20px}
+  .bonus-card{background:#fff;border-radius:12px;padding:16px 10px;border:1px solid #b9d9cc}
+  .bonus-card b{font-size:15px;display:block;color:var(--blue-dark)}
+  .bonus-card span{font-size:12px;color:var(--muted)}
+  .faq{text-align:left}
+  .faq details{border-bottom:1px solid var(--line);padding:14px 0}
+  .faq summary{font-weight:800;font-size:16px;cursor:pointer}
+  .faq p{font-size:15px;color:var(--muted);margin:10px 0 0}
+  .aviso{background:#f2f4f6;color:var(--muted);font-size:12px;padding:24px}
+  .scarcity{font-size:13px;color:var(--gold);font-weight:800;margin-bottom:10px}
+  .planos{display:flex;gap:10px;justify-content:center;margin-top:18px;flex-wrap:wrap}
+  .plano{flex:1;min-width:150px;border:2px solid var(--line);border-radius:14px;padding:16px 12px;background:#fff}
+  .plano.best{border-color:var(--gold);background:#fffaf0}
+  .plano b{display:block;font-size:16px;color:var(--ink)}
+  .plano span{font-size:13px;color:var(--muted)}
+  .contraste{background:#f4f0e6;border-radius:12px;padding:16px;margin:18px 0;text-align:left;font-size:15px}
+  .contraste div{padding:6px 0;border-bottom:1px dashed #d8cfba}
+  .contraste div:last-child{border:0}
+</style>
+</head>
+<body>
+<div class="page">
+
+  <!-- 1 — Abertura / dores (falas do áudio 1) -->
+  <section class="hero">
+    <div class="eyebrow">CartiCare · cuidado de dentro e de fora</div>
+    <h1>Dor nas costas há muito tempo?</h1>
+    <p class="lead">Artrose, artrite, hérnia de disco, fibromialgia... Dor nas costas acaba limitando até os movimentos mais simples do dia a dia.</p>
+    <p class="sub">Muitos clientes chegaram com exatamente esse incômodo e encontraram no CartiCare uma forma de cuidar da dor <b>por dentro e por fora</b>.</p>
+  </section>
+
+  <!-- 2 — Identificação -->
+  <section class="dor">
+    <h2>Este tratamento é para você se:</h2>
+    <ul class="list">
+      <li>Vive com artrose, artrite, hérnia de disco ou fibromialgia</li>
+      <li>Acorda com rigidez matinal e desconforto constante</li>
+      <li>Já tentou anti-inflamatório e analgésico, mas a dor sempre volta</li>
+      <li>Sente a dor piorar ao sentar, ficar em pé ou caminhar</li>
+      <li>Quer cuidar da causa, não só do sintoma — por dentro e por fora</li>
+      <li>Quer voltar a treinar, caminhar e dormir sem dor</li>
+    </ul>
+  </section>
+
+  <!-- 3 — O que vem dentro (áudio 2) -->
+  <section>
+    <h2>Por que a fórmula do CartiCare é diferente</h2>
+    <p>Produtos com 10, 11, 12 ingredientes no mesmo frasco parecem mais completos. Na prática, cada ativo fica em dose baixa demais. Aqui os ativos foram escolhidos a dedo, com <b>alta concentração e efeitos comprovados</b>.</p>
+    <div class="mock">CARTICARE<small>cápsulas + gel termoativo</small></div>
+    <ul class="list">
+      <li><b>MSM importado dos Estados Unidos</b> — 500 mg por dose, na forma de maior pureza do mercado</li>
+      <li><b>Vitamina D + colágeno tipo 2 não desnaturado</b> — cada um com função específica</li>
+      <li><b>Cápsulas</b> — a concentração real não cabe em gotinhas</li>
+      <li><b>Gel termoativo de alta penetração</b> — aplicado na região da dor, aumenta a circulação e age em minutos</li>
+    </ul>
+    <p style="margin-top:18px;font-size:15px;color:var(--muted)">O gel cuida do desconforto imediato. As cápsulas cuidam da causa. Os dois trabalham em fases diferentes do mesmo problema.</p>
+  </section>
+
+  <!-- 4 — Depoimentos ANTES do preço (vídeos reais) -->
+  <section class="depo">
+    <h2>Quem já cuidou da dor com a gente</h2>
+    <div class="stars">★★★★★</div>
+    <div class="quote"><p>"Tenho espondilite anquilosante, acometeu a região do quadril e eu não conseguia fazer musculação nem uma caminhada longa, porque doía muito no dia seguinte. Foi um divisor de águas. Ajuda na recuperação muscular e a não inflamar."</p><b>— Depoimento em vídeo</b></div>
+    <div class="quote"><p>"Conheci o gel também. Passo no pescoço quando estou sentindo tenso, já usei no joelho. Teve dia que fiquei mais tempo em pé e sobrecarregou, passei o gel e já melhorou. Vale a pena experimentar."</p><b>— Depoimento em vídeo</b></div>
+    <div class="quote"><p>"Sentia muita dor no joelho e nesse braço. Esse remédio foi a minha salvação. Falei com meu médico, ele indicou. Em menos de meses não estou sentindo mais dor no joelho nem no braço, já faço as coisas."</p><b>— Depoimento em vídeo</b></div>
+    <div class="quote"><p>"Nos primeiros dias já senti menos rigidez e menos desconforto. O acompanhamento faz toda a diferença."</p><b>— Cliente CartiCare</b></div>
+  </section>
+
+  <!-- 5 — Oferta + botão 1 (áudio 4) -->
+  <section class="oferta">
+    <div class="scarcity">● 47 pessoas estão vendo esta oferta agora</div>
+    <div class="pill">Oferta por tempo limitado</div>
+    <h2 style="color:#fff">KIT ALÍVIO — 3 MESES</h2>
+    <p>3 potes de CartiCare + 1 gel de brinde</p>
+    <div class="old">R$ 497,00</div>
+    <div class="price">R$ 397</div>
+    <div class="parcel">ou 12x de R$ 41,32 no cartão</div>
+    <div class="contraste">
+      <div>💊 Remédio, consulta e anti-inflamatório: <b>R$ 200 a R$ 300 por mês</b> — e a dor sempre volta</div>
+      <div>🏥 Cirurgia de joelho ou coluna: <b>R$ 15 mil a R$ 40 mil</b> + meses de recuperação</div>
+      <div>✅ CartiCare: <b>12x de R$ 41,32</b> com 90 dias de garantia</div>
+    </div>
+    <div class="garantia">🛡️ <b>90 dias de garantia.</b> Use corretamente e, se não sentir nenhuma melhora, devolvemos 100% do valor. Sem burocracia.</div>
+    <a class="btn" href="SEU_LINK_DE_CHECKOUT_AQUI">SIM, QUERO O KIT ALÍVIO</a>
+    <div class="mini">Frete grátis para todo o Brasil · parcelamento apenas no cartão de crédito</div>
+  </section>
+
+  <!-- 6 — Bônus -->
+  <section class="bonus">
+    <h2>Com a sua compra, você recebe de brinde</h2>
+    <div class="bonus-grid">
+      <div class="bonus-card"><b>Gel termoativo</b><span>1 ou 2 unidades conforme o kit</span></div>
+      <div class="bonus-card"><b>Frete grátis</b><span>Para todo o Brasil</span></div>
+      <div class="bonus-card"><b>Guia de uso</b><span>Passo a passo, enviado por e-mail</span></div>
+      <div class="bonus-card"><b>Acompanhamento</b><span>Dúvidas respondidas por e-mail</span></div>
+    </div>
+  </section>
+
+  <!-- 7 — Benefício final / escassez (áudio 5) -->
+  <section>
+    <h2>Cada dia que passa, a cartilagem continua se desgastando</h2>
+    <p class="lead">O MSM que usamos é importado dos Estados Unidos. A reposição depende de logística internacional — quando acaba, acaba. Já tivemos semanas com pedidos pausados porque o insumo não chegou a tempo.</p>
+    <p>Mais de 6.000 pessoas já escolheram cuidar da dor por dentro e por fora — e voltaram a se movimentar sem medo.</p>
+    <div class="mock">VOLTE A SE MOVIMENTAR<small>sem depender de paliativo</small></div>
+  </section>
+
+  <!-- 8 — Recapitulação + botão 2 -->
+  <section class="dor">
+    <h2>Recapitulando o que você vai receber</h2>
+    <ul class="list">
+      <li>3 ou 6 potes de CartiCare com MSM 500 mg, vitamina D e colágeno tipo 2</li>
+      <li>Gel termoativo de brinde (1 ou 2 unidades)</li>
+      <li>Guia de uso detalhado, passo a passo</li>
+      <li>Frete grátis para todo o Brasil</li>
+      <li>90 dias de garantia com devolução integral</li>
+    </ul>
+    <div class="planos">
+      <div class="plano"><b>3 meses</b><span>R$ 397 ou 12x 41,32</span></div>
+      <div class="plano best"><b>6 meses — mais indicado</b><span>R$ 597 ou 12x 62,13</span></div>
+    </div>
+    <div class="scarcity" style="color:var(--muted);margin-top:20px">● 47 pessoas estão vendo esta oferta agora</div>
+    <a class="btn blue" href="SEU_LINK_DE_CHECKOUT_AQUI">QUERO O KIT VIDA SEM DOR — 6 MESES</a>
+    <div class="mini">Normalmente 12x de R$ 150 — hoje 12x de R$ 62,13 (quase 40% de desconto)</div>
+  </section>
+
+  <!-- 9 — FAQ -->
+  <section class="faq">
+    <h2 style="text-align:center">Tem dúvidas? Respondemos aqui.</h2>
+    <details><summary>O CartiCare realmente ajuda na dor nas costas?</summary><p>Sim. O protocolo duplo cuida da dor por dentro (cápsulas) e por fora (gel). Nos 7 primeiros dias, 91% dos clientes relatam redução na rigidez matinal e no desconforto constante. O trabalho mais profundo acontece ao longo do tratamento completo.</p></details>
+    <details><summary>Tem contraindicação com remédios que eu já tomo?</summary><p>Não tem contraindicação com os medicamentos mais comuns. Se você tem pressão alta, diabetes, colesterol ou toma remédio controlado, pode usar. Gestantes e crianças devem consultar o médico antes.</p></details>
+    <details><summary>Por que não usa cúrcuma como outros produtos?</summary><p>Em março de 2026 a Anvisa publicou um alerta sobre risco de danos ao fígado em suplementos com cúrcuma e curcuminoides, especialmente os que usam tecnologia para aumentar a absorção. O CartiCare não usa cúrcuma na fórmula.</p></details>
+    <details><summary>Posso parcelar?</summary><p>Sim. Até 12x no cartão de crédito. À vista: R$ 397 (3 meses) ou R$ 597 (6 meses). Parcelamento disponível apenas no cartão.</p></details>
+    <details><summary>E se não funcionar para mim?</summary><p>Você tem 90 dias de garantia. Se usar corretamente e não sentir nenhuma melhora, devolvemos 100% do valor pago. Sem burocracia.</p></details>
+    <details><summary>Como recebo o gel e o guia?</summary><p>O envio é feito para todo o Brasil com frete grátis. O guia de uso digital chega por e-mail imediatamente após a confirmação do pagamento.</p></details>
+  </section>
+
+  <!-- 10 — Aviso -->
+  <section class="aviso">
+    Aviso: este conteúdo tem caráter exclusivamente informativo e não substitui aconselhamento médico, diagnóstico ou tratamento prescrito. Resultados podem variar de pessoa para pessoa.
+  </section>
+
+</div>
+</body>
+</html>
